@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate - AI Academic Assistant</title>
+    <link rel="stylesheet" href="studymate-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="studymate-container" id="mainApp">
+        <header class="studymate-header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h1>StudyMate</h1>
+                <span class="tagline">AI Academic Assistant</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#upload" class="nav-link">
+                    <i class="fas fa-upload"></i>
+                    Upload
+                </a>
+                <a href="planner.html" class="nav-link">
+                    <i class="fas fa-calendar-alt"></i>
+                    Planner
+                </a>
+                <a href="roadmap.html" class="nav-link">
+                    <i class="fas fa-project-diagram"></i>
+                    Road Map Maker
+                </a>
+                <button class="nav-link settings-btn" id="settingsBtn">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </button>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="feature-card upload-card">
+                    <div class="card-header">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <h2>Upload Documents</h2>
+                        <p>Drop your PDF files here or click to browse</p>
+                    </div>
+                    
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <p class="upload-text">Drag & drop PDFs here</p>
+                            <input type="file" id="fileInput" multiple style="display:none">
+<button class="upload-button" onclick="document.getElementById('fileInput').click()">
+    <i class="fas fa-folder-open"></i>
+    Choose Files
+</button>
+
+                        </div>
+                    </div>
+                    
+                    <div class="uploaded-files" id="uploadedFiles">
+                        <!-- Uploaded files will appear here -->
+                    </div>
+                    
+                    <div class="process-section" id="processSection" style="display: none;">
+                        <button class="process-button" id="processButton">
+                            <i class="fas fa-cogs"></i>
+                            Process Documents & Continue to Chat
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Section - Hidden initially -->
+            <section class="chat-section" id="chatSection" style="display: none;">
+                <div class="feature-card chat-card">
+                    <div class="card-header">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h2>Ask Questions</h2>
+                        <p>Get intelligent answers from your documents</p>
+                    </div>
+                    
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message ai-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="message-content">
+                                    <p>Hello! I'm StudyMate, your AI academic assistant. Upload your PDF documents and I'll help you understand and analyze them. What would you like to know?</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <div class="input-group">
+                                <input type="text" id="chatInput" placeholder="Ask a question about your documents..." class="chat-input">
+                                <button class="send-button" id="sendButton">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <h3>
+                    <i class="fas fa-chart-line"></i>
+                    System Status
+                </h3>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <span class="status-label">Mistral:7b-instruct-q4_K_M</span>
+                        <span class="status-value online">Online</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Documents</span>
+                        <span class="status-value">0 processed</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Vector Store</span>
+                        <span class="status-value offline">Ready</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-card">
+                <h3>
+                    <i class="fas fa-lightbulb"></i>
+                    Quick Tips
+                </h3>
+                <div class="tips-container">
+                    <div class="tip">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Upload multiple PDFs for comprehensive analysis</p>
+                    </div>
+                    <div class="tip">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Ask specific questions for better answers</p>
+                    </div>
+                    <div class="tip">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Use natural language - no special commands needed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-card">
+                <h3>
+                    <i class="fas fa-clock"></i>
+                    Recent Activity
+                </h3>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>No documents uploaded yet</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <footer class="studymate-footer">
+            <div class="footer-content">
+                <p>© 2025 StudyMate AI. Powered by advanced machine learning.</p>
+                <div class="footer-links">
+                    <a href="#about">About</a>
+                    <a href="#privacy">Privacy</a>
+                    <a href="#support">Support</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Floating particles background -->
+    <div class="particles-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <script src="studymate-app.js"></script>
+</body>
+</html>
